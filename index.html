@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>塾の出席登録</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f2f5fa;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    h1 {
+      color: #333;
+    }
+    p {
+      font-size: 17px;
+      margin: 18px 0;
+    }
+    button {
+      background: #3478f6;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 30px;
+      font-size: 18px;
+      width: 100%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>塾の出席登録</h1>
+    <p>生徒番号：u2026040</p>
+    <p>名前：幸昇佑</p>
+    <p>回答者：生徒</p>
+    <p>出席内容：自習</p>
+    <button onclick="openForm()">出席フォームを開く</button>
+  </div>
+
+  <script>
+    function openForm() {
+      const url = new URL(
+        "https://docs.google.com/forms/d/e/1FAIpQLSekBX3bIb1xMVo7LbAUBlwerF2bU3CcLZkM58UaEU5_Tgex0Q/viewform"
+      );
+
+      const answers = {
+        "entry.1592615094": "u2026040",
+        "entry.884397362": "幸昇佑",
+        "entry.1640431313": "生徒",
+        "entry.1393756057": "自習"
+      };
+
+      url.searchParams.set("usp", "pp_url");
+
+      for (const [id, value] of Object.entries(answers)) {
+        url.searchParams.set(id, value);
+      }
+
+      window.location.href = url.toString();
+    }
+  </script>
+</body>
+</html>
